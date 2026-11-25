@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Lelo's Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Lelo's Cafe</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+        </ul>
+        <button id="cart-btn" class="cart-btn">Order (<span id="cart-count">0</span>)</button>
+    </nav>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Get in Touch</h2>
+            <p>Have a question, catering request, or table reservation? Reach out to us!</p>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>Visit or Call Lelo's Cafe</h3>
+                <div class="info-item">
+                    <strong>Phone:</strong>
+                    <p><a href="tel:+2640612345">+264 0612345</a></p>
+                </div>
+                <div class="info-item">
+                    <strong>Email:</strong>
+                    <p><a href="mailto:leloscafe@hello.com">leloscafe@hello.com</a></p>
+                </div>
+                <div class="info-item">
+                    <strong>Opening Hours:</strong>
+                    <p>Mon – Fri: 07:00 AM – 06:00 PM</p>
+                    <p>Sat – Sun: 08:00 AM – 04:00 PM</p>
+                </div>
+            </div>
+
+            <form id="contact-form" class="contact-form">
+                <h3>Send Us a Message</h3>
+                <input type="text" id="sender-name" placeholder="Your Name" required>
+                <input type="email" id="sender-email" placeholder="Your Email" required>
+                <textarea id="sender-message" rows="5" placeholder="How can we help you?" required></textarea>
+                <button type="submit" class="btn btn-primary full-width">Send Message</button>
+                <p id="form-feedback" class="form-feedback"></p>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Lelo's Cafe</strong> &bull; Call: <a href="tel:+2640612345">+264 0612345</a> &bull; Email: <a href="mailto:leloscafe@hello.com">leloscafe@hello.com</a></p>
+    </footer>
+
+    <!-- Slide-out Order Drawer -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cafe Order</h3>
+            <span id="close-cart" class="close-cart">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <p class="cart-total">Total: N$<span id="cart-total">0.00</span></p>
+            <button id="checkout-btn" class="btn btn-primary full-width">Place Pickup Order</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

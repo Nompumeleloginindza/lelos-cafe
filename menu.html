@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Lelo's Cafe</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="index.html" class="logo">Lelo's Cafe</a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="menu.html" class="active">Menu</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button id="cart-btn" class="cart-btn">Order (<span id="cart-count">0</span>)</button>
+    </nav>
+
+    <section class="section">
+        <div class="section-header">
+            <h2>Our Full Menu</h2>
+            <p>Tap any item to inspect its photo and add it to your order</p>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all">All Items</button>
+            <button class="filter-btn" data-filter="coffee">Coffee</button>
+            <button class="filter-btn" data-filter="food">Bakery & Sweets</button>
+        </div>
+
+        <div class="menu-grid">
+            <div class="menu-card" data-category="coffee" data-name="Cappuccino" data-price="50.00" data-img="images/cappuccino.jpg" data-desc="Rich double-shot espresso topped with thick, velvety steamed milk foam.">
+                <div class="card-img-wrap">
+                    <img src="images/cappuccino.jpg" alt="Cappuccino">
+                    <span class="tap-hint">Tap to view</span>
+                </div>
+                <div class="card-body">
+                    <h3>Cappuccino</h3>
+                    <p class="price">N$50.00</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="coffee" data-name="Latte" data-price="45.00" data-img="images/latte.jpg" data-desc="Smooth espresso blended with creamy steamed milk and delicate microfoam.">
+                <div class="card-img-wrap">
+                    <img src="images/latte.jpg" alt="Latte">
+                    <span class="tap-hint">Tap to view</span>
+                </div>
+                <div class="card-body">
+                    <h3>Latte</h3>
+                    <p class="price">N$45.00</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="coffee" data-name="Espresso" data-price="40.00" data-img="images/espresso.jpg" data-desc="Bold, concentrated single-origin espresso shot with a rich golden crema.">
+                <div class="card-img-wrap">
+                    <img src="images/espresso.jpg" alt="Espresso" onerror="this.src='images/cappuccino.jpg'">
+                    <span class="tap-hint">Tap to view</span>
+                </div>
+                <div class="card-body">
+                    <h3>Espresso</h3>
+                    <p class="price">N$40.00</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="coffee" data-name="Americano" data-price="35.00" data-img="images/americano.jpg" data-desc="Double shot of espresso lengthened with hot filtered water for a clean, aromatic cup.">
+                <div class="card-img-wrap">
+                    <img src="images/americano.jpg" alt="Americano" onerror="this.src='images/latte.jpg'">
+                    <span class="tap-hint">Tap to view</span>
+                </div>
+                <div class="card-body">
+                    <h3>Americano</h3>
+                    <p class="price">N$35.00</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="food" data-name="Pie" data-price="25.00" data-img="images/pie.jpg" data-desc="Flaky golden puff pastry filled with hearty, slow-cooked savory filling.">
+                <div class="card-img-wrap">
+                    <img src="images/pie.jpg" alt="Pie" onerror="this.src='images/hero-cafe.jpg'">
+                    <span class="tap-hint">Tap to view</span>
+                </div>
+                <div class="card-body">
+                    <h3>Pie</h3>
+                    <p class="price">N$25.00</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="food" data-name="Chocolate Cake" data-price="50.00" data-img="images/chocolate-cake.jpg" data-desc="Decadent, moist dark chocolate sponge layered with silky chocolate ganache.">
+                <div class="card-img-wrap">
+                    <img src="images/chocolate-cake.jpg" alt="Chocolate Cake">
+                    <span class="tap-hint">Tap to view</span>
+                </div>
+                <div class="card-body">
+                    <h3>Chocolate Cake</h3>
+                    <p class="price">N$50.00</p>
+                </div>
+            </div>
+
+            <div class="menu-card" data-category="food" data-name="Croissant" data-price="20.00" data-img="images/croissant.jpg" data-desc="Freshly baked, buttery, crisp-layered French croissant served warm.">
+                <div class="card-img-wrap">
+                    <img src="images/croissant.jpg" alt="Croissant" onerror="this.src='images/hero-cafe.jpg'">
+                    <span class="tap-hint">Tap to view</span>
+                </div>
+                <div class="card-body">
+                    <h3>Croissant</h3>
+                    <p class="price">N$20.00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p><strong>Lelo's Cafe</strong> &bull; Call: <a href="tel:+2640612345">+264 0612345</a> &bull; Email: <a href="mailto:leloscafe@hello.com">leloscafe@hello.com</a></p>
+    </footer>
+
+    <!-- Interactive Item Modal -->
+    <div id="item-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <img id="modal-img" src="" alt="">
+            <div class="modal-details">
+                <h3 id="modal-title"></h3>
+                <p id="modal-price" class="modal-price"></p>
+                <p id="modal-desc" class="modal-desc"></p>
+                <button id="modal-add-btn" class="btn btn-primary full-width">Add to Order</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-out Order Drawer -->
+    <div id="cart-drawer" class="cart-drawer">
+        <div class="cart-header">
+            <h3>Your Cafe Order</h3>
+            <span id="close-cart" class="close-cart">&times;</span>
+        </div>
+        <div id="cart-items" class="cart-items"></div>
+        <div class="cart-footer">
+            <p class="cart-total">Total: N$<span id="cart-total">0.00</span></p>
+            <button id="checkout-btn" class="btn btn-primary full-width">Place Pickup Order</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
